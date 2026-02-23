@@ -143,7 +143,7 @@ mod windows {
 			let pmsg: LPMSG = &mut msg;
 			let null: HWINDOW = ::std::ptr::null_mut();
 			unsafe {
-				while GetMessageW(pmsg, null, 0, 0) != 0 {
+				while GetMessageW(pmsg, null, 0, 0) > 0 {
 					TranslateMessage(pmsg);
 					DispatchMessageW(pmsg);
 				}
