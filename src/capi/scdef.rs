@@ -9,6 +9,10 @@ use capi::screquest::{HREQUEST};
 use capi::scdom::{HELEMENT};
 use capi::scapi::ISciterAPI;
 
+extern crate bitmask_enum;
+
+use self::bitmask_enum::bitmask;
+
 //////////////////////////////////////////////////////////////////////////////////
 pub enum ID2D1RenderTarget {}
 pub enum ID2D1Factory {}
@@ -120,7 +124,8 @@ pub enum SCITER_RT_OPTIONS
 }
 
 /// Window flags
-#[repr(C)]
+#[bitmask(u32)]
+// #[repr(C)]
 pub enum SCITER_CREATE_WINDOW_FLAGS {
 	/// child window only, if this flag is set all other flags ignored.
   SW_CHILD      = 1,
@@ -150,15 +155,6 @@ impl Default for SCITER_CREATE_WINDOW_FLAGS {
 	fn default() -> Self {
 		SCITER_CREATE_WINDOW_FLAGS::SW_CHILD
 	}
-}
-
-/// Flags can be OR'ed as `SW_MAIN|SW_ALPHA`.
-impl ::std::ops::BitOr for SCITER_CREATE_WINDOW_FLAGS {
-  type Output = SCITER_CREATE_WINDOW_FLAGS;
-  fn bitor(self, rhs: Self::Output) -> Self::Output {
-    let rn = (self as UINT) | (rhs as UINT);
-    unsafe { ::std::mem::transmute(rn) }
-  }
 }
 
 #[repr(C)]

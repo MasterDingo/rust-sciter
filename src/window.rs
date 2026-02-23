@@ -108,7 +108,7 @@ impl Window {
 		}
 
 		let mut base = OsWindow::new();
-		let hwnd = base.create(rect, flags as UINT, parent.unwrap_or(0 as HWINDOW));
+		let hwnd = base.create(rect, u32::from(flags), parent.unwrap_or(0 as HWINDOW));
 		assert!(!hwnd.is_null());
 
 		let wnd = Window { base: base, host: Rc::new(Host::attach(hwnd))};
@@ -552,7 +552,7 @@ impl Builder {
 	}
 
 	fn and(mut self, flag: Flags) -> Self {
-		let masked = self.flags as u32 & !(flag as u32);
+		let masked = u32::from(self.flags) & !(u32::from(flag));
 		self.flags = unsafe { ::std::mem::transmute(masked) };
 		self
 	}
